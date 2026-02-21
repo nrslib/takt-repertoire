@@ -1,0 +1,93 @@
+name: critical-thinking
+description: クリティカルシンキングピース - What/Where/Why/How の4段階で論理的に思考する
+piece_config:
+  provider_options:
+    codex:
+      network_access: true
+    opencode:
+      network_access: true
+max_movements: 15
+initial_movement: what
+movements:
+  - name: what
+    persona: ct-definer
+    policy: critical-thinking
+    knowledge: critical-thinking
+    instruction: ct-what
+    allowed_tools:
+      - Read
+      - Glob
+      - Grep
+      - WebSearch
+      - WebFetch
+    rules:
+      - condition: 問いとイシューが定義できた
+        next: where
+      - condition: 問いが不明確で定義できない
+        next: ABORT
+    output_contracts:
+      report:
+        - name: 01-what.md
+          format: ct-what
+  - name: where
+    persona: ct-analyst
+    policy: critical-thinking
+    knowledge: critical-thinking
+    instruction: ct-where
+    allowed_tools:
+      - Read
+      - Glob
+      - Grep
+      - WebSearch
+      - WebFetch
+    rules:
+      - condition: 分析が十分に行えた
+        next: why
+      - condition: 分析に必要な情報が不足している
+        next: ABORT
+    output_contracts:
+      report:
+        - name: 02-where.md
+          format: ct-where
+  - name: why
+    persona: ct-arguer
+    policy: critical-thinking
+    knowledge: critical-thinking
+    instruction: ct-why
+    allowed_tools:
+      - Read
+      - Glob
+      - Grep
+      - WebSearch
+      - WebFetch
+    rules:
+      - condition: 論点が構築でき反論にも耐えられる
+        next: how
+      - condition: 分析情報が不足しており追加分析が必要
+        next: where
+    output_contracts:
+      report:
+        - name: 03-why.md
+          format: ct-why
+  - name: how
+    persona: ct-synthesizer
+    policy: critical-thinking
+    knowledge: critical-thinking
+    instruction: ct-how
+    allowed_tools:
+      - Read
+      - Glob
+      - Grep
+      - WebSearch
+      - WebFetch
+    rules:
+      - condition: メインメッセージと結論が導出できた
+        next: COMPLETE
+      - condition: 論点の整理が不十分で論点構築からやり直す必要がある
+        next: why
+      - condition: 分析情報が不足しており分析からやり直す必要がある
+        next: where
+    output_contracts:
+      report:
+        - name: 04-how.md
+          format: ct-how

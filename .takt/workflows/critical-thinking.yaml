@@ -1,25 +1,26 @@
 name: critical-thinking
-description: クリティカルシンキングピース - What/Where/Why/How の4段階で論理的に思考する
-piece_config:
+description: クリティカルシンキングワークフロー - What/Where/Why/How の4段階で論理的に思考する
+workflow_config:
   provider_options:
+    claude:
+      allowed_tools:
+        - Read
+        - Glob
+        - Grep
+        - WebSearch
+        - WebFetch
     codex:
       network_access: true
     opencode:
       network_access: true
-max_movements: 15
-initial_movement: what
-movements:
+max_steps: 15
+initial_step: what
+steps:
   - name: what
     persona: ct-definer
     policy: critical-thinking
     knowledge: critical-thinking
     instruction: ct-what
-    allowed_tools:
-      - Read
-      - Glob
-      - Grep
-      - WebSearch
-      - WebFetch
     rules:
       - condition: 問いとイシューが定義できた
         next: where
@@ -34,12 +35,6 @@ movements:
     policy: critical-thinking
     knowledge: critical-thinking
     instruction: ct-where
-    allowed_tools:
-      - Read
-      - Glob
-      - Grep
-      - WebSearch
-      - WebFetch
     rules:
       - condition: 分析が十分に行えた
         next: why
@@ -54,12 +49,6 @@ movements:
     policy: critical-thinking
     knowledge: critical-thinking
     instruction: ct-why
-    allowed_tools:
-      - Read
-      - Glob
-      - Grep
-      - WebSearch
-      - WebFetch
     rules:
       - condition: 論点が構築でき反論にも耐えられる
         next: how
@@ -74,12 +63,6 @@ movements:
     policy: critical-thinking
     knowledge: critical-thinking
     instruction: ct-how
-    allowed_tools:
-      - Read
-      - Glob
-      - Grep
-      - WebSearch
-      - WebFetch
     rules:
       - condition: メインメッセージと結論が導出できた
         next: COMPLETE

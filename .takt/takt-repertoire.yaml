@@ -1,2 +1,4 @@
 description: My Favorites
 path: .takt
+takt:
+  min_version: 0.41.0
